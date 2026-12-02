@@ -1,0 +1,471 @@
+{
+ "exam_id": "SET_N5_GRAMMAR_WEAK_20261202",
+ "title": "Ôn điểm yếu ngữ pháp (02/12): trợ từ に会う・に乗る・が好き, は đối lập, Adj な/N の + とき, câu ★ (AI_GENERATED)",
+ "note": "Bộ ôn soạn từ lỗi đề thật 2021-12 (02/12, 文法 14/22): 先生に会う (chọn を), いそがしい日は (chọn も), ひまなとき (chọn ひま), 2 câu ★. 14 câu 文の文法1/2, cùng quy trình ADR-020: luật check_grammar_question + 2 AI giải mù khớp đáp án. Không phải câu JLPT chính thức.",
+ "entries": [
+  {
+   "question_id": "Q_GQW_20261202_01",
+   "grammar_id": "GRA_000030",
+   "mondai_type": "grammar_form",
+   "question_text": "まいあさ 七時の 電車（　　） のって、 会社へ 行きます。",
+   "options": [
+    "を",
+    "で",
+    "に",
+    "と"
+   ],
+   "answer": 3,
+   "star_position": null,
+   "expected_sequence": null,
+   "explanation_vi": "Câu đúng: まいあさ 七時の 電車に のって、会社へ 行きます。 – Mỗi sáng tôi lên chuyến tàu 7 giờ để đi đến công ty. Quy tắc: のります (lên xe) đi với に: 電車に のる, バスに のる. Đây là nhóm động từ \"đi vào / tiếp xúc\" dùng に chứ không dùng を, giống 人に 会う (lỗi của bạn ở câu 先生（に）会いました). Mẹo: phân biệt 電車で 行く (phương tiện, đi với 行く/来る) và 電車に のる (lên xe).",
+   "option_explanations": {
+    "1": "Sai. のる không dùng を cho phương tiện: ×電車を のる. を dùng cho tân ngữ bị tác động như 本を 読む.",
+    "2": "Sai. で chỉ phương tiện khi động từ là 行く/来る/帰る (電車で 行く); với のる phải là 電車に.",
+    "3": "Đúng. 電車に のる – lên tàu điện.",
+    "4": "Sai. と là \"cùng với (ai)\"; ×電車と のる không có nghĩa."
+   },
+   "audited": true,
+   "excluded": false,
+   "review_log": [
+    {
+     "date": "2026-12-02",
+     "by": "author",
+     "note": "Soạn cho bộ ôn điểm yếu 02/12 (đề 2021-12: trợ từ に会う, は đối lập, Adj な + とき, câu ★); luật check_grammar_question sạch; 2 AI giải mù khớp đáp án"
+    }
+   ]
+  },
+  {
+   "question_id": "Q_GQW_20261202_02",
+   "grammar_id": "GRA_000030",
+   "mondai_type": "grammar_form",
+   "question_text": "駅で 父（　　） 会いましたから、 いっしょに いえへ かえりました。",
+   "options": [
+    "に",
+    "を",
+    "へ",
+    "の"
+   ],
+   "answer": 1,
+   "star_position": null,
+   "expected_sequence": null,
+   "explanation_vi": "Câu đúng: 駅で 父に 会いましたから、いっしょに いえへ かえりました。 – Vì gặp bố ở ga nên tôi cùng bố về nhà. Quy tắc: 人に 会う – gặp ai thì người đó đi với に, không dùng を (khác với 本を 読む, パンを 食べる). Đây đúng là lỗi bạn mắc ở câu 先生（に）会いました – bạn chọn を. Mẹo: thuộc cả cụm \"〜に 会う\", \"〜に のる\" như một khối.",
+   "option_explanations": {
+    "1": "Đúng. 父に 会う – gặp bố.",
+    "2": "Sai. 会う không nhận を cho người được gặp: ×父を 会いました. Đây là lựa chọn bạn đã nhầm trong đề 2021-12.",
+    "3": "Sai. へ chỉ hướng di chuyển (いえへ かえる), không chỉ người được gặp.",
+    "4": "Sai. の nối hai danh từ (父の いえ); sau 父の phải là danh từ, không thể là động từ 会いました."
+   },
+   "audited": true,
+   "excluded": false,
+   "review_log": [
+    {
+     "date": "2026-12-02",
+     "by": "author",
+     "note": "Soạn cho bộ ôn điểm yếu 02/12 (đề 2021-12: trợ từ に会う, は đối lập, Adj な + とき, câu ★); luật check_grammar_question sạch; 2 AI giải mù khớp đáp án"
+    }
+   ]
+  },
+  {
+   "question_id": "Q_GQW_20261202_03",
+   "grammar_id": "GRA_000030",
+   "mondai_type": "sentence_composition",
+   "question_text": "わたしは ＿＿ ★ ＿＿ ＿＿ とき、 よく おんがくを 聞きます。",
+   "options": [
+    "のって",
+    "に",
+    "バス",
+    "いる"
+   ],
+   "answer": 2,
+   "star_position": 2,
+   "expected_sequence": [
+    3,
+    2,
+    1,
+    4
+   ],
+   "explanation_vi": "Câu đúng: わたしは バスに のって いる とき、よく おんがくを 聞きます。 – Khi đang ngồi trên xe buýt, tôi thường nghe nhạc. Thứ tự: バス → に → のって → いる (3→2→1→4), ★ = に. Quy tắc: phương tiện + に + のる (không dùng を); V て いる + とき = khi đang làm V. Mẹo: đối lập với おんがくを 聞きます ở cuối câu – 聞く nhận を, còn のる nhận に.",
+   "option_explanations": {
+    "1": "のって đứng sau バスに, trước いる (のって いる – đang ngồi trên xe) — ô thứ 3.",
+    "2": "Đúng (ô ★). に gắn sau バス: バスに のる (không phải ×バスを のる).",
+    "3": "バス đứng đầu — ô thứ 1.",
+    "4": "いる đứng cuối, ngay trước とき: のって いる とき — ô thứ 4."
+   },
+   "audited": true,
+   "excluded": false,
+   "review_log": [
+    {
+     "date": "2026-12-02",
+     "by": "author",
+     "note": "Soạn cho bộ ôn điểm yếu 02/12 (đề 2021-12: trợ từ に会う, は đối lập, Adj な + とき, câu ★); luật check_grammar_question sạch; 2 AI giải mù khớp đáp án"
+    }
+   ]
+  },
+  {
+   "question_id": "Q_GQW_20261202_04",
+   "grammar_id": "GRA_000047",
+   "mondai_type": "grammar_form",
+   "question_text": "わたしは 山（　　） すきですから、 休みの 日は よく 山へ 行きます。",
+   "options": [
+    "を",
+    "へ",
+    "に",
+    "が"
+   ],
+   "answer": 4,
+   "star_position": null,
+   "expected_sequence": null,
+   "explanation_vi": "Câu đúng: わたしは 山が すきですから、休みの 日は よく 山へ 行きます。 – Vì tôi thích núi nên ngày nghỉ tôi hay đi núi. Quy tắc: すき／きらい／上手／へた／わかる đi với が: N が すきです. Người Việt hay dịch \"thích (cái gì)\" thành を – sai. Mẹo: すき là tính từ な, không phải động từ, nên không có tân ngữ を.",
+   "option_explanations": {
+    "1": "Sai. すき là tính từ, không nhận を: ×山を すきです.",
+    "2": "Sai. へ chỉ hướng đi (山へ 行きます ở vế sau), không dùng với すき.",
+    "3": "Sai. ×山に すきです không đúng ngữ pháp.",
+    "4": "Đúng. 山が すきです – thích núi."
+   },
+   "audited": true,
+   "excluded": false,
+   "review_log": [
+    {
+     "date": "2026-12-02",
+     "by": "author",
+     "note": "Soạn cho bộ ôn điểm yếu 02/12 (đề 2021-12: trợ từ に会う, は đối lập, Adj な + とき, câu ★); luật check_grammar_question sạch; 2 AI giải mù khớp đáp án"
+    }
+   ]
+  },
+  {
+   "question_id": "Q_GQW_20261202_05",
+   "grammar_id": "GRA_000123",
+   "mondai_type": "grammar_form",
+   "question_text": "月よう日から 金よう日までは 学校へ 行きますが、 土よう日と 日よう日（　　） 行きません。",
+   "options": [
+    "も",
+    "は",
+    "を",
+    "で"
+   ],
+   "answer": 2,
+   "star_position": null,
+   "expected_sequence": null,
+   "explanation_vi": "Câu đúng: 月よう日から 金よう日までは 学校へ 行きますが、土よう日と 日よう日は 行きません。 – Từ thứ Hai đến thứ Sáu tôi đi học, nhưng thứ Bảy và Chủ nhật thì không đi. Quy tắc: は dùng để đối lập: \"A thì làm, còn B thì không\". Vế trước khẳng định (行きます) + が (nhưng) + vế sau phủ định → dùng は. Mẹo: も = \"cũng\", chỉ dùng khi hai vế cùng một chiều (cùng đi hoặc cùng không đi). Bạn đã chọn も ở câu いそがしい 日（は）しません – cùng kiểu lỗi.",
+   "option_explanations": {
+    "1": "Sai. も (cũng) cần một vế trước cũng \"không đi\"; ở đây vế trước là 行きます (có đi) nên も mâu thuẫn.",
+    "2": "Đúng. 日よう日は 行きません – Chủ nhật thì không đi (đối lập với các ngày trong tuần).",
+    "3": "Sai. ×日よう日を 行きません – ngày tháng không phải tân ngữ của 行く.",
+    "4": "Sai. で chỉ nơi hành động/phương tiện, không dùng để nói ngày: ×日よう日で."
+   },
+   "audited": true,
+   "excluded": false,
+   "review_log": [
+    {
+     "date": "2026-12-02",
+     "by": "author",
+     "note": "Soạn cho bộ ôn điểm yếu 02/12 (đề 2021-12: trợ từ に会う, は đối lập, Adj な + とき, câu ★); luật check_grammar_question sạch; 2 AI giải mù khớp đáp án"
+    }
+   ]
+  },
+  {
+   "question_id": "Q_GQW_20261202_06",
+   "grammar_id": "GRA_000123",
+   "mondai_type": "grammar_form",
+   "question_text": "A「この 店は 高いですか。」 B「いいえ、 この 店は 安いです。 でも、 となりの 店（　　） とても 高いですよ。」",
+   "options": [
+    "は",
+    "も",
+    "を",
+    "で"
+   ],
+   "answer": 1,
+   "star_position": null,
+   "expected_sequence": null,
+   "explanation_vi": "Câu đúng: B「いいえ、この 店は 安いです。でも、となりの 店は とても 高いですよ。」 – Không, cửa hàng này rẻ. Nhưng cửa hàng bên cạnh thì rất đắt đấy. Quy tắc: so sánh đối lập hai đối tượng (cửa hàng này rẻ ↔ cửa hàng bên cạnh đắt) → dùng は cho cả hai. でも (nhưng) là tín hiệu đối lập. Mẹo: thấy でも／〜が + hai vế trái chiều → chọn は, không chọn も.",
+   "option_explanations": {
+    "1": "Đúng. となりの 店は 高い – còn cửa hàng bên cạnh thì đắt (đối lập).",
+    "2": "Sai. も (cũng đắt) sai vì trước đó không có gì đắt: cửa hàng này rẻ. Và でも đã báo hiệu đối lập.",
+    "3": "Sai. 高い là tính từ, không có tân ngữ を: ×店を 高いです.",
+    "4": "Sai. ×店で 高いです – で chỉ nơi xảy ra hành động, không làm chủ ngữ của tính từ."
+   },
+   "audited": true,
+   "excluded": false,
+   "review_log": [
+    {
+     "date": "2026-12-02",
+     "by": "author",
+     "note": "Soạn cho bộ ôn điểm yếu 02/12 (đề 2021-12: trợ từ に会う, は đối lập, Adj な + とき, câu ★); luật check_grammar_question sạch; 2 AI giải mù khớp đáp án"
+    }
+   ]
+  },
+  {
+   "question_id": "Q_GQW_20261202_07",
+   "grammar_id": "GRA_000123",
+   "mondai_type": "sentence_composition",
+   "question_text": "A「休みの 日は 何を しますか。」 B「土よう日は テニスを しますが、 ＿＿ ★ ＿＿ ＿＿ いえで 休みます。」",
+   "options": [
+    "何も",
+    "日よう日",
+    "は",
+    "しないで"
+   ],
+   "answer": 3,
+   "star_position": 2,
+   "expected_sequence": [
+    2,
+    3,
+    1,
+    4
+   ],
+   "explanation_vi": "Câu đúng: B「土よう日は テニスを しますが、日よう日は 何も しないで いえで 休みます。」 – Thứ Bảy tôi chơi tennis, nhưng Chủ nhật thì không làm gì cả, nghỉ ở nhà. Thứ tự: 日よう日 → は → 何も → しないで (2→3→1→4), ★ = は. Quy tắc: 土よう日は … が、日よう日は … – は đối lập hai ngày. 何も + phủ định = không … gì cả. Mẹo: hai vế đối nhau (làm / không làm) nối bằng が → mỗi vế dùng は.",
+   "option_explanations": {
+    "1": "何も (không … gì) đứng trước động từ phủ định しないで — ô thứ 3.",
+    "2": "日よう日 đứng đầu vế sau, đối lập với 土よう日 — ô thứ 1.",
+    "3": "Đúng (ô ★). は gắn sau 日よう日 để đối lập với 土よう日は.",
+    "4": "しないで (không làm mà…) đứng cuối, nối sang いえで 休みます — ô thứ 4."
+   },
+   "audited": true,
+   "excluded": false,
+   "review_log": [
+    {
+     "date": "2026-12-02",
+     "by": "author",
+     "note": "Soạn cho bộ ôn điểm yếu 02/12 (đề 2021-12: trợ từ に会う, は đối lập, Adj な + とき, câu ★); luật check_grammar_question sạch; 2 AI giải mù khớp đáp án"
+    }
+   ]
+  },
+  {
+   "question_id": "Q_GQW_20261202_08",
+   "grammar_id": "GRA_000110",
+   "mondai_type": "grammar_form",
+   "question_text": "こうえんが （　　） とき、 よく ベンチで 本を 読みます。",
+   "options": [
+    "しずかだ",
+    "しずかの",
+    "しずかで",
+    "しずかな"
+   ],
+   "answer": 4,
+   "star_position": null,
+   "expected_sequence": null,
+   "explanation_vi": "Câu đúng: こうえんが しずかな とき、よく ベンチで 本を 読みます。 – Khi công viên yên tĩnh, tôi hay đọc sách trên ghế băng. Quy tắc: とき là danh từ, nên đứng trước nó dùng dạng bổ nghĩa danh từ: Adj な + な + とき (しずかな とき, ひまな とき), Adj い + とき (さむい とき), N + の + とき (子どもの とき). Mẹo: cách nối với とき giống hệt cách nối với danh từ thường: しずかな こうえん → しずかな とき. Bạn đã chọn ×ひま とき ở đề 2021-12 – thiếu な.",
+   "option_explanations": {
+    "1": "Sai. だ không đứng trước danh từ: ×しずかだ とき.",
+    "2": "Sai. の dùng sau danh từ (びょうきの とき); しずか là tính từ な nên phải là しずかな.",
+    "3": "Sai. しずかで là dạng nối câu (và…), không bổ nghĩa cho とき.",
+    "4": "Đúng. しずかな とき – khi yên tĩnh."
+   },
+   "audited": true,
+   "excluded": false,
+   "review_log": [
+    {
+     "date": "2026-12-02",
+     "by": "author",
+     "note": "Soạn cho bộ ôn điểm yếu 02/12 (đề 2021-12: trợ từ に会う, は đối lập, Adj な + とき, câu ★); luật check_grammar_question sạch; 2 AI giải mù khớp đáp án"
+    }
+   ]
+  },
+  {
+   "question_id": "Q_GQW_20261202_09",
+   "grammar_id": "GRA_000110",
+   "mondai_type": "grammar_form",
+   "question_text": "（　　） とき、 学校を 休んで、 いえで ねて いました。",
+   "options": [
+    "びょうきな",
+    "びょうきの",
+    "びょうき",
+    "びょうきだ"
+   ],
+   "answer": 2,
+   "star_position": null,
+   "expected_sequence": null,
+   "explanation_vi": "Câu đúng: びょうきの とき、学校を 休んで、いえで ねて いました。 – Khi bị ốm, tôi nghỉ học và nằm ở nhà. Quy tắc: びょうき là danh từ → N + の + とき (びょうきの とき, 子どもの とき, 休みの とき). Tính từ な mới dùng な (ひまな とき). Mẹo: không bỏ trống trợ từ trước とき – danh từ thì の, tính từ な thì な; ×びょうき とき giống lỗi ×ひま とき của bạn.",
+   "option_explanations": {
+    "1": "Sai. びょうき là danh từ, không phải tính từ な: ×びょうきな とき.",
+    "2": "Đúng. びょうきの とき – khi bị ốm.",
+    "3": "Sai. Danh từ không đứng trực tiếp trước とき mà phải có の: ×びょうき とき.",
+    "4": "Sai. だ không đứng trước danh từ とき: ×びょうきだ とき."
+   },
+   "audited": true,
+   "excluded": false,
+   "review_log": [
+    {
+     "date": "2026-12-02",
+     "by": "author",
+     "note": "Soạn cho bộ ôn điểm yếu 02/12 (đề 2021-12: trợ từ に会う, は đối lập, Adj な + とき, câu ★); luật check_grammar_question sạch; 2 AI giải mù khớp đáp án"
+    }
+   ]
+  },
+  {
+   "question_id": "Q_GQW_20261202_10",
+   "grammar_id": "GRA_000110",
+   "mondai_type": "grammar_form",
+   "question_text": "ことばの いみが （　　） とき、 この じしょで しらべて ください。",
+   "options": [
+    "わからない",
+    "わからないの",
+    "わからなくて",
+    "わからないな"
+   ],
+   "answer": 1,
+   "star_position": null,
+   "expected_sequence": null,
+   "explanation_vi": "Câu đúng: ことばの いみが わからない とき、この じしょで しらべて ください。 – Khi không hiểu nghĩa của từ, hãy tra bằng cuốn từ điển này. Quy tắc: động từ ở thể thông thường (V る／V ない／V た) đứng thẳng trước とき, không thêm の hay な: わからない とき, 行く とき. Mẹo: いみが わからない – わかる đi với が (không phải を).",
+   "option_explanations": {
+    "1": "Đúng. わからない とき – khi không hiểu.",
+    "2": "Sai. Động từ đứng thẳng trước danh từ, không chêm の: ×わからないの とき.",
+    "3": "Sai. わからなくて là dạng nối câu (vì không hiểu nên…), không bổ nghĩa cho とき.",
+    "4": "Sai. な chỉ dùng sau tính từ な (ひまな とき); ×わからないな とき sai."
+   },
+   "audited": true,
+   "excluded": false,
+   "review_log": [
+    {
+     "date": "2026-12-02",
+     "by": "author",
+     "note": "Soạn cho bộ ôn điểm yếu 02/12 (đề 2021-12: trợ từ に会う, は đối lập, Adj な + とき, câu ★); luật check_grammar_question sạch; 2 AI giải mù khớp đáp án"
+    }
+   ]
+  },
+  {
+   "question_id": "Q_GQW_20261202_11",
+   "grammar_id": "GRA_000110",
+   "mondai_type": "sentence_composition",
+   "question_text": "わたしは ＿＿ ＿＿ ★ ＿＿、 母と 買いものに 行きます。",
+   "options": [
+    "とき",
+    "な",
+    "ひま",
+    "しごとが"
+   ],
+   "answer": 2,
+   "star_position": 3,
+   "expected_sequence": [
+    4,
+    3,
+    2,
+    1
+   ],
+   "explanation_vi": "Câu đúng: わたしは しごとが ひまな とき、母と 買いものに 行きます。 – Khi công việc rảnh, tôi đi mua sắm cùng mẹ. Thứ tự: しごとが → ひま → な → とき (4→3→2→1), ★ = な. Quy tắc: Adj な + な + とき. Mẹo: đây đúng là chỗ bạn sai ở đề 2021-12 (chọn ×ひま とき) – luôn nhớ な giữa ひま và とき.",
+   "option_explanations": {
+    "1": "とき đứng cuối, sau ひまな — ô thứ 4.",
+    "2": "Đúng (ô ★). な nối tính từ な ひま với danh từ とき: ひまな とき.",
+    "3": "ひま (tính từ な) đứng sau chủ ngữ しごとが — ô thứ 2.",
+    "4": "しごとが (chủ ngữ của ひま) đứng đầu — ô thứ 1."
+   },
+   "audited": true,
+   "excluded": false,
+   "review_log": [
+    {
+     "date": "2026-12-02",
+     "by": "author",
+     "note": "Soạn cho bộ ôn điểm yếu 02/12 (đề 2021-12: trợ từ に会う, は đối lập, Adj な + とき, câu ★); luật check_grammar_question sạch; 2 AI giải mù khớp đáp án"
+    }
+   ]
+  },
+  {
+   "question_id": "Q_GQW_20261202_12",
+   "grammar_id": "GRA_000042",
+   "mondai_type": "sentence_composition",
+   "question_text": "わたしの いえの ちかくに ＿＿ ★ ＿＿ ＿＿ あります。",
+   "options": [
+    "しずかな",
+    "ひろくて",
+    "こうえん",
+    "が"
+   ],
+   "answer": 1,
+   "star_position": 2,
+   "expected_sequence": [
+    2,
+    1,
+    3,
+    4
+   ],
+   "explanation_vi": "Câu đúng: わたしの いえの ちかくに ひろくて しずかな こうえんが あります。 – Gần nhà tôi có một công viên rộng và yên tĩnh. Thứ tự: ひろくて → しずかな → こうえん → が (2→1→3→4), ★ = しずかな. Quy tắc: nối hai tính từ: Adj い bỏ い + くて (ひろい→ひろくて); tính từ đứng ngay trước danh từ: Adj な + な + N (しずかな こうえん). Mẹo: dạng くて luôn đứng trước, tính từ cuối cùng (dạng bổ nghĩa) mới chạm danh từ – giống câu かるくて じょうぶ… bạn làm sai ở đề 2021-12.",
+   "option_explanations": {
+    "1": "Đúng (ô ★). しずかな đứng ngay trước danh từ こうえん, sau ひろくて.",
+    "2": "ひろくて (rộng và…) đứng đầu, nối sang tính từ thứ hai — ô thứ 1.",
+    "3": "こうえん là danh từ được bổ nghĩa — ô thứ 3.",
+    "4": "が đánh dấu chủ ngữ của あります: こうえんが あります — ô thứ 4."
+   },
+   "audited": true,
+   "excluded": false,
+   "review_log": [
+    {
+     "date": "2026-12-02",
+     "by": "author",
+     "note": "Soạn cho bộ ôn điểm yếu 02/12 (đề 2021-12: trợ từ に会う, は đối lập, Adj な + とき, câu ★); luật check_grammar_question sạch; 2 AI giải mù khớp đáp án"
+    }
+   ]
+  },
+  {
+   "question_id": "Q_GQW_20261202_13",
+   "grammar_id": "GRA_000027",
+   "mondai_type": "sentence_composition",
+   "question_text": "きのうの 午後、 ＿＿ ＿＿ ★ ＿＿。",
+   "options": [
+    "と",
+    "いっしょに",
+    "テニスを しました",
+    "大川さん"
+   ],
+   "answer": 2,
+   "star_position": 3,
+   "expected_sequence": [
+    4,
+    1,
+    2,
+    3
+   ],
+   "explanation_vi": "Câu đúng: きのうの 午後、大川さんと いっしょに テニスを しました。 – Chiều hôm qua tôi chơi tennis cùng anh Okawa. Thứ tự: 大川さん → と → いっしょに → テニスを しました (4→1→2→3), ★ = いっしょに. Quy tắc: N（người）と いっしょに V – làm V cùng với ai. と gắn ngay sau người, rồi mới đến いっしょに. Mẹo: ghép theo khối \"người + と + いっしょに\"; ở đề 2021-12 bạn đặt いっしょに vào chỗ của tên người.",
+   "option_explanations": {
+    "1": "と gắn ngay sau người: 大川さんと — ô thứ 2.",
+    "2": "Đúng (ô ★). いっしょに đứng sau 大川さんと, trước động từ.",
+    "3": "テニスを しました là động từ, đứng cuối câu — ô thứ 4.",
+    "4": "大川さん (người cùng làm) đứng đầu — ô thứ 1."
+   },
+   "audited": true,
+   "excluded": false,
+   "review_log": [
+    {
+     "date": "2026-12-02",
+     "by": "author",
+     "note": "Soạn cho bộ ôn điểm yếu 02/12 (đề 2021-12: trợ từ に会う, は đối lập, Adj な + とき, câu ★); luật check_grammar_question sạch; 2 AI giải mù khớp đáp án"
+    }
+   ]
+  },
+  {
+   "question_id": "Q_GQW_20261202_14",
+   "grammar_id": "GRA_000005",
+   "mondai_type": "sentence_composition",
+   "question_text": "日よう日に、 ＿＿ ＿＿ ★ ＿＿ に 行きました。",
+   "options": [
+    "いえへ",
+    "の",
+    "山川さん",
+    "あそび"
+   ],
+   "answer": 1,
+   "star_position": 3,
+   "expected_sequence": [
+    3,
+    2,
+    1,
+    4
+   ],
+   "explanation_vi": "Câu đúng: 日よう日に、山川さんの いえへ あそびに 行きました。 – Chủ nhật tôi đã đến nhà anh Yamakawa chơi. Thứ tự: 山川さん → の → いえへ → あそび (3→2→1→4), ★ = いえへ. Quy tắc: N1 の N2 – nhà của ai: 山川さんの いえ; V-ます bỏ ます + に 行く (あそびに 行く – đi chơi). Mẹo: の luôn nằm giữa người và いえ (giống もりさんの いえ trong đề 2021-12).",
+   "option_explanations": {
+    "1": "Đúng (ô ★). いえへ đứng sau 山川さんの (nhà của anh Yamakawa).",
+    "2": "の nối người với いえ: 山川さんの いえ — ô thứ 2.",
+    "3": "山川さん (chủ nhà) đứng đầu — ô thứ 1.",
+    "4": "あそび đứng cuối, ghép với に 行きました: あそびに 行く — ô thứ 4."
+   },
+   "audited": true,
+   "excluded": false,
+   "review_log": [
+    {
+     "date": "2026-12-02",
+     "by": "author",
+     "note": "Soạn cho bộ ôn điểm yếu 02/12 (đề 2021-12: trợ từ に会う, は đối lập, Adj な + とき, câu ★); luật check_grammar_question sạch; 2 AI giải mù khớp đáp án"
+    }
+   ]
+  }
+ ]
+}

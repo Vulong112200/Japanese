@@ -382,7 +382,10 @@ def exam_overview(conn) -> dict:
     bank = rows(conn.execute(
         f"SELECT q.section, q.mondai_no, q.mondai_type, e.exam_type, COUNT(*) AS n FROM questions q "
         f"JOIN exams e ON e.exam_id=q.exam_id WHERE q.{LIVE_Q} GROUP BY 1,2,3,4 ORDER BY 1,2"))
-    return {"exams": exams, "bank": bank, "mistakes": len(mistake_question_ids(conn))}
+    sets = rows(conn.execute(        # authored drill sets (study_set): practice only, newest first
+        f"SELECT e.exam_id, e.title, (SELECT COUNT(*) FROM questions q WHERE q.exam_id=e.exam_id AND q.{LIVE_Q}) "
+        f"AS question_count FROM exams e WHERE e.exam_type='study_set' ORDER BY e.exam_id DESC"))
+    return {"exams": exams, "sets": sets, "bank": bank, "mistakes": len(mistake_question_ids(conn))}
 
 
 def questions_where(conn, exam_id=None, section=None, mondai_type=None, exam_type=None, ids=None,

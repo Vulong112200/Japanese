@@ -95,6 +95,17 @@ function ExamHome() {
 
       <WeakPanel busy={busy} start={start} />
 
+      {ov.sets.length > 0 && (
+        <Panel title="Bộ ôn ngữ pháp đã soạn (AI_GENERATED · 2 AI giải mù khớp đáp án)">
+          {ov.sets.map(s => (
+            <div key={s.exam_id} className="flex flex-wrap items-center gap-3">
+              <div className="min-w-0 flex-1 text-sm">{s.title} <Tag>{s.question_count} câu</Tag></div>
+              <Button disabled={busy} onClick={() => start({ mode: 'practice', exam_id: s.exam_id })}>Luyện tập</Button>
+            </div>
+          ))}
+        </Panel>
+      )}
+
       <Panel title="Đề thi">
         {ov.exams.map(e => (
           <div key={e.exam_id} className="flex flex-wrap items-center gap-3">

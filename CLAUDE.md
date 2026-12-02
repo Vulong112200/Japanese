@@ -47,7 +47,7 @@ data/
   normalized/grammar/grammar.json                      nội dung 135 điểm (origin handbook/handbook+ai/ai)
   normalized/kanji/kanji_n5.json                       103 kanji N5
   normalized/grammar_questions/grammar_questions.json  399 câu 文の文法1/2 do agent soạn (ADR-020)
-  normalized/grammar_questions/sets/*.json             bộ câu soạn riêng cho điểm yếu (exam_type=study_set, cùng quy trình ADR-020; kho câu cho bài ôn ADR-033, không hiện ở danh sách Đề thi)
+  normalized/grammar_questions/sets/*.json             bộ câu soạn riêng cho điểm yếu (exam_type=study_set, cùng quy trình ADR-020; kho câu cho bài ôn ADR-033, không hiện ở danh sách Đề thi; luyện từng bộ ở khung "Bộ ôn ngữ pháp đã soạn" trang Thi thử, `exam_overview.sets`)
   normalized/kaiwa/kaiwa.json                           27 hội thoại Kaiwa §7.4, 9 chủ đề (ADR-023)
   normalized/reading_questions/reading_questions.json   68 bài / 142 câu 文章の文法 + 読解 do agent soạn (ADR-026)
   normalized/numbers/numbers.json                       279 mục số đếm & ngày tháng, 23 nhóm (ADR-029)

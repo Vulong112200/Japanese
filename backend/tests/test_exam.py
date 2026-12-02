@@ -309,8 +309,11 @@ def test_grammar_bank_is_consensus_backed(imported):
     # study sets follow the same rules, are never official, and feed the weak-point drill instead of the exam list
     sets = conn.execute("SELECT * FROM exams WHERE exam_type='study_set'").fetchall()
     assert sets and all(s["is_official"] == 0 and s["source_type"] == "AI_GENERATED" for s in sets)
-    listed = {e["exam_id"] for e in repo.exam_overview(conn)["exams"]}
+    ov = repo.exam_overview(conn)
+    listed = {e["exam_id"] for e in ov["exams"]}
     assert not ({s["exam_id"] for s in sets} | {knowledge.GQ_EXAM}) & listed
+    assert {s["exam_id"] for s in ov["sets"]} == {s["exam_id"] for s in sets}    # practice-only panel
+    assert all(s["question_count"] > 0 for s in ov["sets"])
     rows = conn.execute("SELECT * FROM questions WHERE (exam_id=? OR exam_id IN (SELECT exam_id FROM exams WHERE "
                         "exam_type='study_set')) AND verification_status='verified'", (knowledge.GQ_EXAM,)).fetchall()
     assert {r["mondai_type"] for r in rows} == {"grammar_form", "sentence_composition"}

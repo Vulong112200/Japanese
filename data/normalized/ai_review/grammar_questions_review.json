@@ -6554,5 +6554,206 @@
   "issue_a": null,
   "issue_b": null,
   "note": "Solver B đầu tiên sắp đúng thứ tự [1, 4, 2, 3] nhưng chọn nhầm ô ★ (lấy ô 1, ★ ở ô 2 → 1); giải mù lại bằng solver mới: seq và ★ khớp đáp án."
+ },
+ "Q_GQW_20261202_01": {
+  "solver_a": 3,
+  "solver_b": 3,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_GQW_20261202_02": {
+  "solver_a": 1,
+  "solver_b": 1,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_GQW_20261202_03": {
+  "solver_a": 2,
+  "solver_b": 2,
+  "seq_a": [
+   3,
+   2,
+   1,
+   4
+  ],
+  "seq_b": [
+   3,
+   2,
+   1,
+   4
+  ],
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_GQW_20261202_04": {
+  "solver_a": 4,
+  "solver_b": 4,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_GQW_20261202_05": {
+  "solver_a": 2,
+  "solver_b": 2,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": "は đối lập với ngày thường; も không hợp sau が (nhưng)",
+  "issue_b": null
+ },
+ "Q_GQW_20261202_06": {
+  "solver_a": 1,
+  "solver_b": 1,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_GQW_20261202_07": {
+  "solver_a": 3,
+  "solver_b": 3,
+  "seq_a": [
+   2,
+   3,
+   1,
+   4
+  ],
+  "seq_b": [
+   2,
+   3,
+   1,
+   4
+  ],
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": "～ないで hơi vượt N5 nhưng chấp nhận được",
+  "issue_b": null,
+  "note": "～ないで (N4) dùng làm ngữ cảnh, không ảnh hưởng đáp án duy nhất; giữ."
+ },
+ "Q_GQW_20261202_08": {
+  "solver_a": 4,
+  "solver_b": 4,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_GQW_20261202_09": {
+  "solver_a": 2,
+  "solver_b": 2,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_GQW_20261202_10": {
+  "solver_a": 1,
+  "solver_b": 1,
+  "seq_a": null,
+  "seq_b": null,
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_GQW_20261202_11": {
+  "solver_a": 2,
+  "solver_b": 2,
+  "seq_a": [
+   4,
+   3,
+   2,
+   1
+  ],
+  "seq_b": [
+   4,
+   3,
+   2,
+   1
+  ],
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_GQW_20261202_12": {
+  "solver_a": 1,
+  "solver_b": 1,
+  "seq_a": [
+   2,
+   1,
+   3,
+   4
+  ],
+  "seq_b": [
+   2,
+   1,
+   3,
+   4
+  ],
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_GQW_20261202_13": {
+  "solver_a": 2,
+  "solver_b": 2,
+  "seq_a": [
+   4,
+   1,
+   2,
+   3
+  ],
+  "seq_b": [
+   4,
+   1,
+   2,
+   3
+  ],
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
+ },
+ "Q_GQW_20261202_14": {
+  "solver_a": 1,
+  "solver_b": 1,
+  "seq_a": [
+   3,
+   2,
+   1,
+   4
+  ],
+  "seq_b": [
+   3,
+   2,
+   1,
+   4
+  ],
+  "alt_a": [],
+  "alt_b": [],
+  "issue_a": null,
+  "issue_b": null
  }
 }

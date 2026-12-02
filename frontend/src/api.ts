@@ -268,6 +268,7 @@ export interface AttemptSummary {
 
 export interface ExamOverview {
   exams: { exam_id: string; title: string; exam_type: string; source_type: string; is_official: number; duration_minutes: number | null; verification_status: Status; question_count: number }[]
+  sets: { exam_id: string; title: string; question_count: number }[]
   bank: { section: Section; mondai_no: number; mondai_type: string; exam_type: string; n: number }[]
   mistakes: number
 }
