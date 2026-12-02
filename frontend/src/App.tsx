@@ -9,12 +9,14 @@ import Kaiwa from './pages/Kaiwa'
 import Library from './pages/Library'
 import Listening from './pages/Listening'
 import Numbers from './pages/Numbers'
+import Plan from './pages/Plan'
 import Review from './pages/Review'
 import Vocabulary from './pages/Vocabulary'
 
 // Only implemented modules appear here (no placeholder screens).
 const ROUTES = [
   { id: 'dashboard', label: 'Tổng quan', el: Dashboard },
+  { id: 'plan', label: 'Kế hoạch', el: Plan },
   { id: 'vocabulary', label: 'Từ vựng', el: Vocabulary },
   { id: 'grammar', label: 'Ngữ pháp', el: Grammar },
   { id: 'kanji', label: 'Kanji', el: Kanji },

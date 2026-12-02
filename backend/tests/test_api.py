@@ -267,3 +267,21 @@ def test_restore_rejects_garbage(client):
     assert client.post("/api/restore", content=b"not a database").status_code == 400
     assert client.post("/api/restore", content=b"SQLite format 3\x00" + b"\x00" * 200).status_code == 400
     assert client.get("/api/settings").status_code == 200
+
+
+def test_study_plan_roundtrip_and_tick(client):    # ADR-035
+    plan = {"title": "Kế hoạch", "days": [
+        {"date": "2026-12-03", "title": "Ngày 1", "tasks": [
+            {"id": "d1-a", "text": "Nghe đề 2025-07", "minutes": 60, "link": "#/listening"},
+            {"id": "d1-b", "text": "Ngữ pháp", "link": "#/grammar"}]}],
+        "tips": [{"title": "Mẹo", "items": ["x"]}]}
+    r = client.put("/api/plan", json=plan).json()
+    assert r["days"][0]["tasks"][0]["done"] is False and r["tips"][0]["items"] == ["x"]
+    r = client.patch("/api/plan/tasks/d1-b", json={"done": True}).json()
+    assert [t["done"] for t in r["days"][0]["tasks"]] == [False, True]
+    assert client.get("/api/plan").json()["days"][0]["tasks"][1]["done"] is True
+    assert client.patch("/api/plan/tasks/nope", json={"done": True}).status_code == 404
+    bad_link = {**plan, "days": [{**plan["days"][0], "tasks": [{"id": "x", "text": "t", "link": "https://evil"}]}]}
+    assert client.put("/api/plan", json=bad_link).status_code == 422
+    dup = {**plan, "days": [{**plan["days"][0], "tasks": [{"id": "x", "text": "t"}, {"id": "x", "text": "u"}]}]}
+    assert client.put("/api/plan", json=dup).status_code == 422

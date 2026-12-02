@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { api, type Dashboard as D } from '../api'
 import { Button, ErrorBox, fmtDuration, Loading, Panel, StartButton } from '../ui'
+import { TodayPlan } from './Plan'
 
 const CARD_STATUS: [string, string, string][] = [
   ['new', 'Mới', 'bg-slate-300 dark:bg-slate-600'],
@@ -104,6 +105,8 @@ export default function Dashboard() {
         <Stat label="Thẻ đến hạn" value={due} hint={`Từ vựng ${dueVocab} · Ngữ pháp ${dueGrammar} · Kanji ${dueKanji} · Số đếm ${dueNumber}`} />
         <Stat label="Lượt ôn thẻ hôm nay" value={d.reviews_today} hint={accuracy !== null ? `Nhớ đúng ${accuracy}%` : 'Chưa ôn hôm nay'} />
       </div>
+
+      <TodayPlan />
 
       <Panel title="Học gì tiếp" action={<a href="#/analytics" className="text-sm text-indigo-600 hover:underline dark:text-indigo-300">Xem thống kê →</a>}>
         {d.recommendations.length === 0

@@ -266,6 +266,10 @@ export interface AttemptSummary {
   question_count: number; summary: Bucket | null; readiness: Readiness | null
 }
 
+export interface PlanTask { id: string; text: string; minutes: number | null; link: string | null; done: boolean }
+export interface PlanDay { date: string; title: string; note: string | null; tasks: PlanTask[] }
+export interface Plan { title: string; note: string | null; days: PlanDay[]; tips: { title: string; items: string[] }[] }
+
 export interface GrammarLessonStat { lesson: number; total: number; todo: number; wrong: number }
 
 export interface ExamOverview {
@@ -411,6 +415,8 @@ export const api = {
   assetUrl: (id: string) => `/api/assets/${id}`,
   grammar: (q?: string, lesson?: number) => req<GrammarItem[]>(`/grammar?${qs({ q, lesson })}`),
   grammarItem: (id: string) => req<GrammarDetail>(`/grammar/${id}`),
+  plan: () => req<Plan | null>('/plan'),
+  tickPlanTask: (id: string, done: boolean) => req<Plan>(`/plan/tasks/${id}`, { method: 'PATCH', body: JSON.stringify({ done }) }),
   grammarLessons: () => req<GrammarLessonStat[]>('/stats/grammar-lessons'),
   numbers: () => req<NumberCategory[]>('/numbers'),
   kanji: () => req<KanjiItem[]>('/kanji'),

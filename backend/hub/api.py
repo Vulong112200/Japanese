@@ -489,6 +489,70 @@ def put_settings(body: Settings, conn=Depends(get_conn)):
     return get_settings(conn)
 
 
+# ---------- study plan (ADR-035): a day-by-day checklist kept in settings['study_plan'] ----------
+class PlanTask(BaseModel):
+    id: str = Field(pattern=r"^[\w-]{1,40}$")
+    text: str = Field(min_length=1, max_length=300)
+    minutes: int | None = Field(None, ge=1, le=600)
+    link: str | None = Field(None, pattern=r"^#/[\w/?=&.-]*$", max_length=200)   # in-app hash route only
+    done: bool = False
+
+
+class PlanDay(BaseModel):
+    date: date
+    title: str = Field(max_length=120)
+    note: str | None = Field(None, max_length=500)
+    tasks: list[PlanTask] = Field(max_length=30)
+
+
+class PlanTip(BaseModel):
+    title: str = Field(max_length=120)
+    items: list[str] = Field(max_length=30)
+
+
+class Plan(BaseModel):
+    title: str = Field(max_length=200)
+    note: str | None = Field(None, max_length=1000)
+    days: list[PlanDay] = Field(max_length=60)
+    tips: list[PlanTip] = Field(default_factory=list, max_length=20)
+
+
+class PlanTaskDone(BaseModel):
+    done: bool
+
+
+def _plan(conn) -> dict | None:
+    raw = repo.get_setting(conn, "study_plan", "")
+    return json.loads(raw) if raw else None
+
+
+@router.get("/plan")
+def get_plan(conn=Depends(get_conn)):
+    return _plan(conn)
+
+
+@router.put("/plan")
+def put_plan(body: Plan, conn=Depends(get_conn)):
+    ids = [t.id for d in body.days for t in d.tasks]
+    if len(ids) != len(set(ids)):
+        raise HTTPException(422, "id việc trong kế hoạch phải khác nhau")
+    repo.set_setting(conn, "study_plan", body.model_dump_json())
+    conn.commit()
+    return _plan(conn)
+
+
+@router.patch("/plan/tasks/{tid}")
+def tick_plan_task(tid: str, body: PlanTaskDone, conn=Depends(get_conn)):
+    plan = _plan(conn)
+    task = next((t for d in (plan or {}).get("days", []) for t in d["tasks"] if t["id"] == tid), None)
+    if not task:
+        raise HTTPException(404, "Không có việc này trong kế hoạch")
+    task["done"] = body.done
+    repo.set_setting(conn, "study_plan", json.dumps(plan, ensure_ascii=False))
+    conn.commit()
+    return plan
+
+
 # ---------- mock exam (spec Part 9, 10) ----------
 PUBLIC_EXTRA = ("target", "star_position", "options_are_glyph_images", "options_are_pictures", "options_audio_only",
                 "has_illustration", "audio_start", "audio_end")
