@@ -266,6 +266,8 @@ export interface AttemptSummary {
   question_count: number; summary: Bucket | null; readiness: Readiness | null
 }
 
+export interface GrammarLessonStat { lesson: number; total: number; todo: number; wrong: number }
+
 export interface ExamOverview {
   exams: { exam_id: string; title: string; exam_type: string; source_type: string; is_official: number; duration_minutes: number | null; verification_status: Status; question_count: number }[]
   sets: { exam_id: string; title: string; question_count: number }[]
@@ -293,6 +295,7 @@ export interface AttemptStart {
   grammar_id?: string
   lesson_from?: number   // grammar questions of lessons from..to; 26 = N5 bổ sung
   lesson_to?: number
+  lessons?: number[]     // any set of lessons (26 = N5 bổ sung); questions split evenly across them
   topic?: 'numbers'
   number_categories?: string[]
   weak_points?: boolean   // recency-aware weak-point drill (ADR-033)
@@ -408,6 +411,7 @@ export const api = {
   assetUrl: (id: string) => `/api/assets/${id}`,
   grammar: (q?: string, lesson?: number) => req<GrammarItem[]>(`/grammar?${qs({ q, lesson })}`),
   grammarItem: (id: string) => req<GrammarDetail>(`/grammar/${id}`),
+  grammarLessons: () => req<GrammarLessonStat[]>('/stats/grammar-lessons'),
   numbers: () => req<NumberCategory[]>('/numbers'),
   kanji: () => req<KanjiItem[]>('/kanji'),
   kaiwa: (topic?: string) => req<KaiwaItem[]>(`/kaiwa?${qs({ topic })}`),

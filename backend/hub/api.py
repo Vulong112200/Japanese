@@ -6,7 +6,7 @@ import sqlite3
 import tempfile
 from datetime import date, datetime
 from pathlib import Path
-from typing import Literal
+from typing import Annotated, Literal
 
 from fastapi import APIRouter, Depends, FastAPI, HTTPException, Query, Request
 from fastapi.responses import FileResponse, JSONResponse
@@ -512,6 +512,7 @@ class AttemptStart(BaseModel):
     grammar_id: str | None = Field(None, pattern=r"^GRA_\d{6}$")   # questions of one grammar point
     lesson_from: int | None = Field(None, ge=1, le=26)   # grammar questions of lessons from..to; 26 = N5 bổ sung
     lesson_to: int | None = Field(None, ge=1, le=26)
+    lessons: list[Annotated[int, Field(ge=1, le=26)]] | None = Field(None, max_length=26)   # any set of lessons
     topic: Literal["numbers"] | None = None           # numbers/counters/dates reading questions (ADR-029)
     number_categories: list[str] | None = Field(None, max_length=50)   # numbers groups to practise (ADR-031)
     weak_points: bool = False                        # recency-aware weak-point drill (ADR-033); ignores limit
@@ -554,6 +555,60 @@ def _sections_for(questions: list[dict], body: AttemptStart, exam: dict | None) 
 PAST_GRAMMAR_MISTAKES_MAX = 10
 
 
+def _freshness(last: dict):
+    """Sort key: last answer wrong first, then never answered, then the longest ago."""
+    return lambda qid: ((0, "") if qid in last and not last[qid]["correct"] else (1, "") if qid not in last
+                        else (2, last[qid]["t"]))
+
+
+def _grammar_lessons(conn) -> dict[str, int]:
+    return dict(conn.execute("SELECT id, COALESCE(lesson_number, 26) FROM grammar").fetchall())
+
+
+def _lesson_mix(conn, qs: list[dict], limit: int) -> list[dict]:
+    """Grammar practice over chosen lessons: an equal share per lesson (round-robin), so a lesson with few questions
+    is not drowned by a big one; inside a lesson the freshest first (_freshness), random within a tier."""
+    rank, lesson = _freshness({h["question_id"]: h for h in repo.grammar_answer_history(conn)}), _grammar_lessons(conn)
+    by: dict[int, list[dict]] = {}
+    for q in random.sample(qs, len(qs)):
+        by.setdefault(lesson[json.loads(q["extra_json"])["grammar_id"]], []).append(q)
+    queues = [sorted(v, key=lambda q: rank(q["question_id"])) for _, v in sorted(by.items())]
+    picked: list[dict] = []
+    while len(picked) < limit and any(queues):
+        for qu in queues:
+            if qu and len(picked) < limit:
+                picked.append(qu.pop(0))
+    return picked
+
+
+def _lessons_label(ls: list[int]) -> str:
+    """[13, 17, 18, 19, 26] -> 'bài 13, 17–19 + N5 bổ sung'."""
+    runs: list[list[int]] = []
+    for n in sorted(set(x for x in ls if x < 26)):
+        if runs and n == runs[-1][-1] + 1:
+            runs[-1].append(n)
+        else:
+            runs.append([n])
+    s = ", ".join(f"{r[0]}–{r[-1]}" if len(r) > 1 else str(r[0]) for r in runs)
+    sup = "N5 bổ sung" if 26 in ls else ""
+    return f"Ngữ pháp bài {s}" + (f" + {sup}" if sup else "") if s else f"Ngữ pháp {sup}"
+
+
+@router.get("/stats/grammar-lessons")
+def grammar_lesson_stats(conn=Depends(get_conn)):
+    """Per lesson (26 = N5 bổ sung): grammar questions in the bank, and how many are still to do (never answered or
+    last answer wrong) / wrong, so weak lessons can be picked for practice."""
+    last = {h["question_id"]: h for h in repo.grammar_answer_history(conn)}
+    lesson, out = _grammar_lessons(conn), {}
+    for q in repo.questions_where(conn, grammar_lessons=list(range(1, 27))):
+        s = out.setdefault(lesson[json.loads(q["extra_json"])["grammar_id"]], {"total": 0, "todo": 0, "wrong": 0})
+        h = last.get(q["question_id"])
+        s["total"] += 1
+        s["todo"] += h is None or not h["correct"]
+        s["wrong"] += h is not None and not h["correct"]
+    return [{"lesson": k, **v} for k, v in sorted(out.items())]
+
+
 def _weak_drill(conn) -> dict:
     """Weak grammar points (analytics.weak_points) + the questions to drill (ADR-033). Per point: questions whose last
     answer was wrong first, then never answered, then the longest ago; passages are never split, so skipped. Past-paper
@@ -563,10 +618,9 @@ def _weak_drill(conn) -> dict:
     lesson = {h["grammar_id"]: h["lesson_number"] for h in history}
     points = analytics.weak_points(history, repo.now())
     ids: list[str] = []
+    rank = _freshness(last)
     for p in points:
         cands = [q["question_id"] for q in repo.questions_where(conn, grammar_id=p["grammar_id"]) if not q["passage_id"]]
-        rank = lambda qid: ((0, "") if qid in last and not last[qid]["correct"] else (1, "") if qid not in last
-                            else (2, last[qid]["t"]))
         cands.sort(key=rank)
         p.update(lesson_number=lesson.get(p["grammar_id"]), available=len(cands),
                  fresh=sum(1 for q in cands if q not in last or not last[q]["correct"]))
@@ -594,9 +648,10 @@ def exams(conn=Depends(get_conn)):
 def start_attempt(body: AttemptStart, conn=Depends(get_conn)):
     if body.timing == "custom" and not body.time_limit_min:
         raise HTTPException(422, "timing=custom cần time_limit_min")
-    lessons = (body.lesson_from, body.lesson_to) if body.lesson_from or body.lesson_to else None
-    if lessons and (None in lessons or lessons[0] > lessons[1]):
+    rng = (body.lesson_from, body.lesson_to) if body.lesson_from or body.lesson_to else None
+    if rng and (None in rng or rng[0] > rng[1]):
         raise HTTPException(422, "Cần cả lesson_from và lesson_to, với from ≤ to")
+    lessons = sorted(set(body.lessons or (range(rng[0], rng[1] + 1) if rng else []))) or None
     exam = None
     if body.exam_id:
         row = conn.execute("SELECT * FROM exams WHERE exam_id=?", (body.exam_id,)).fetchone()
@@ -624,10 +679,13 @@ def start_attempt(body: AttemptStart, conn=Depends(get_conn)):
         for q in qs:
             groups.setdefault(q["passage_id"] or q["question_id"], []).append(q)
         picked: list[dict] = []
-        for g in random.sample(list(groups.values()), len(groups)):
-            if len(picked) >= (len(ids) if body.weak_points else body.limit):
-                break
-            picked += g
+        if lessons:                             # lesson filter never returns passages (questions_where)
+            picked = _lesson_mix(conn, qs, body.limit)
+        else:
+            for g in random.sample(list(groups.values()), len(groups)):
+                if len(picked) >= (len(ids) if body.weak_points else body.limit):
+                    break
+                picked += g
         qs = sorted(picked, key=lambda q: (
             examlib.SECTION_ORDER.index(q["section"]) if q["section"] in examlib.SECTION_ORDER else 9,
             q["mondai_no"] or 0, q["exam_id"], q["passage_id"] or "", q["number"] or 0))
@@ -638,8 +696,7 @@ def start_attempt(body: AttemptStart, conn=Depends(get_conn)):
                  {"kanji_reading": "漢字読み", "orthography": "表記"}.get(body.mondai_type or "", body.mondai_type or ""),
                  (json.loads(qs[0]["extra_json"]).get("grammar_pattern") or body.grammar_id)
                  if body.grammar_id and qs else "",
-                 ("Ngữ pháp N5 bổ sung" if lessons[0] == 26 else
-                  f"Ngữ pháp bài {lessons[0]}–{lessons[1] if lessons[1] < 26 else '25 + N5 bổ sung'}") if lessons else ""]
+                 _lessons_label(lessons) if lessons else ""]
         title = " · ".join(p for p in parts if p) + f" ({len(qs)} câu)"
     if not qs:
         raise HTTPException(404, "Không có câu hỏi phù hợp")

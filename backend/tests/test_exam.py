@@ -430,8 +430,29 @@ def test_practice_grammar_by_lesson_range(client):     # ADR-028
     sup = c.post("/api/attempts", json={"mode": "practice", "lesson_from": 26, "lesson_to": 26}).json()
     assert all(lesson[json.loads(repo.get_question(conn, q["question_id"])["extra_json"])["grammar_id"]] == 26
                for q in sup["questions"]) and sup["questions"]
-    for bad in ({"lesson_from": 3, "lesson_to": 1}, {"lesson_from": 1}, {"lesson_to": 27, "lesson_from": 1}):
+    for bad in ({"lesson_from": 3, "lesson_to": 1}, {"lesson_from": 1}, {"lesson_to": 27, "lesson_from": 1},
+                {"lessons": [27]}, {"lessons": [0]}):
         assert c.post("/api/attempts", json={"mode": "practice", **bad}).status_code == 422
+
+
+def test_practice_grammar_pick_lessons_balanced(client):
+    """Any set of lessons; each lesson gets an equal share, last-wrong questions first (weak lessons stay visible)."""
+    c, conn = client
+    lesson = {r[0]: r[1] for r in conn.execute("SELECT id, COALESCE(lesson_number, 26) FROM grammar")}
+    les = lambda qid: lesson[json.loads(repo.get_question(conn, qid)["extra_json"])["grammar_id"]]
+    a = c.post("/api/attempts", json={"mode": "practice", "lessons": [24, 13, 26], "limit": 9}).json()
+    got = [les(q["question_id"]) for q in a["questions"]]
+    assert sorted(got) == [13, 13, 13, 24, 24, 24, 26, 26, 26] and "bài 13, 24 + N5 bổ sung" in a["title"]
+    # answer one lesson-24 question wrong: the next lesson-24 draw starts with it
+    wrong = next(q for q in a["questions"] if les(q["question_id"]) == 24)
+    key = json.loads(repo.get_question(conn, wrong["question_id"])["correct_answer"])[0]
+    bad = next(o["option_id"] for o in wrong["options"] if o["option_id"] != key)
+    c.put(f"/api/attempts/{a['attempt_id']}/answers/{wrong['question_id']}", json={"answer": [bad]})
+    b = c.post("/api/attempts", json={"mode": "practice", "lessons": [24], "limit": 1}).json()
+    assert [q["question_id"] for q in b["questions"]] == [wrong["question_id"]]
+    stats = {s["lesson"]: s for s in c.get("/api/stats/grammar-lessons").json()}
+    assert set(stats) <= set(range(1, 27)) and stats[24]["wrong"] >= 1
+    assert all(s["total"] >= s["todo"] >= s["wrong"] for s in stats.values())
 
 
 # ---------------------------------------------------------------- agent-authored reading bank (ADR-026)

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { api, type GrammarDetail, type GrammarItem } from '../api'
+import { api, type GrammarDetail, type GrammarItem, type GrammarLessonStat } from '../api'
 import { ErrorBox, IssueList, Loading, Panel, SpeakButton, StartButton, StatusBadge, Tag, readPref, writePref } from '../ui'
 
 const ORIGIN: Record<string, string> = {
@@ -69,36 +69,49 @@ export default function Grammar() {
   )
 }
 
-const LESSONS = Array.from({ length: 25 }, (_, i) => i + 1)
+const LESSONS = [...Array.from({ length: 25 }, (_, i) => i + 1), 26]   // 26 = N5 bổ sung
+const ALL = 500
 
 function QuickReview() {
-  const [from, setFrom] = useState<number>(() => readPref('grammar.quick.from', 1))
-  const [to, setTo] = useState<number>(() => readPref('grammar.quick.to', 5))
+  const [stats, setStats] = useState<Record<number, GrammarLessonStat>>({})
+  const [picked, setPicked] = useState<number[]>(() => readPref('grammar.quick.lessons', [] as number[]))
   const [limit, setLimit] = useState<number>(() => readPref('grammar.quick.limit', 20))
-  const set = (k: string, f: (v: number) => void) => (e: { target: { value: string } }) => {
-    const v = Number(e.target.value); f(v); writePref(`grammar.quick.${k}`, v)
-  }
+  useEffect(() => { api.grammarLessons().then(xs => setStats(Object.fromEntries(xs.map(x => [x.lesson, x])))).catch(() => {}) }, [])
+  const choose = (ls: number[]) => { const v = [...new Set(ls)].sort((a, b) => a - b); setPicked(v); writePref('grammar.quick.lessons', v) }
+  const toggle = (n: number) => choose(picked.includes(n) ? picked.filter(x => x !== n) : [...picked, n])
+  const wrongLessons = LESSONS.filter(n => stats[n]?.wrong)
+  const total = picked.reduce((a, n) => a + (stats[n]?.total ?? 0), 0)
   const sel = 'rounded-lg border border-slate-300 bg-white px-2 py-1 dark:border-slate-700 dark:bg-slate-900'
   return (
-    <Panel title="Ôn nhanh nhiều bài">
-      <div className="flex flex-wrap items-center gap-2 text-sm">
-        <span>Từ</span>
-        <select aria-label="Từ bài" className={sel} value={from} onChange={set('from', setFrom)}>
-          {LESSONS.map(n => <option key={n} value={n}>Bài {n}</option>)}
-        </select>
-        <span>đến</span>
-        <select aria-label="Đến bài" className={sel} value={to} onChange={set('to', setTo)}>
-          {LESSONS.map(n => <option key={n} value={n}>Bài {n}</option>)}
-          <option value={26}>Bài 25 + N5 bổ sung</option>
-        </select>
-        <select aria-label="Số câu" className={sel} value={limit} onChange={set('limit', setLimit)}>
-          {[10, 20, 30, 50].map(n => <option key={n} value={n}>{n} câu</option>)}
-        </select>
-        {from <= to
-          ? <StartButton kind="primary" body={{ mode: 'practice', lesson_from: from, lesson_to: to, limit }}>Bắt đầu</StartButton>
-          : <span className="text-rose-600">"Từ bài" phải ≤ "Đến bài"</span>}
+    <Panel title="Ôn nhiều bài (chọn bài bất kỳ)">
+      <div className="flex flex-wrap gap-1.5" role="group" aria-label="Chọn bài">
+        {LESSONS.map(n => {
+          const s = stats[n], on = picked.includes(n)
+          return (
+            <button key={n} type="button" aria-pressed={on} onClick={() => toggle(n)}
+              title={s ? `${s.total} câu · ${s.todo} chưa làm hoặc đang sai · ${s.wrong} đang sai` : undefined}
+              className={`rounded-lg border px-2 py-1 text-xs ${on ? 'border-indigo-500 bg-indigo-600 text-white'
+                : 'border-slate-300 bg-white hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:hover:bg-slate-800'}`}>
+              {n === 26 ? 'N5 bổ sung' : `Bài ${n}`}
+              {s ? <span className={on ? 'text-indigo-100' : 'text-slate-500'}> · {s.todo}/{s.total}</span> : null}
+              {s?.wrong ? <span className={on ? 'text-rose-200' : 'text-rose-600'}> ✗{s.wrong}</span> : null}
+            </button>
+          )
+        })}
       </div>
-      <p className="mt-2 text-xs text-slate-500">Trộn ngẫu nhiên câu 文の文法1/2 của mọi điểm ngữ pháp trong các bài đã chọn. Trả lời xong mỗi câu sẽ thấy ngay đáp án, giải thích và ý nghĩa/cấu trúc của điểm ngữ pháp.</p>
+      <div className="mt-3 flex flex-wrap items-center gap-2 text-sm">
+        {wrongLessons.length > 0 && <button type="button" className={sel} onClick={() => choose(wrongLessons)}>Chọn các bài đang có câu sai</button>}
+        {picked.length > 0 && <button type="button" className={sel} onClick={() => choose([])}>Bỏ chọn</button>}
+        <select aria-label="Số câu" className={sel} value={limit} onChange={e => { const v = Number(e.target.value); setLimit(v); writePref('grammar.quick.limit', v) }}>
+          {[10, 20, 30, 50].map(n => <option key={n} value={n}>{n} câu</option>)}
+          <option value={ALL}>Tất cả câu</option>
+        </select>
+        {picked.length > 0
+          ? <StartButton kind="primary" body={{ mode: 'practice', lessons: picked, limit }}>
+              Bắt đầu ({picked.length} bài · {Math.min(limit, total) || limit} câu)</StartButton>
+          : <span className="text-slate-500">Chọn ít nhất 1 bài.</span>}
+      </div>
+      <p className="mt-2 text-xs text-slate-500">Số câu được chia đều cho các bài đã chọn (bài ít câu không bị bài nhiều câu lấn át). Trong mỗi bài, câu đang sai ra trước, rồi đến câu chưa làm, sau cùng là câu đã làm lâu nhất. Số trên nút: <b>chưa làm hoặc đang sai / tổng câu</b>, <span className="text-rose-600">✗ = đang sai</span>.</p>
     </Panel>
   )
 }
